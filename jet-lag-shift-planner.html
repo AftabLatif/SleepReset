@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jet Lag &amp; Shift-Work Planner | SleepReset</title>
+  <meta
+    name="description"
+    content="Generate a plain-English 3-day jet lag light-exposure and sleep-shift schedule, or build a shift-work sleep window and nap plan."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-navy: #090e1a;
+      --bg-navy-elevated: #11192c;
+      --bg-card: #162038;
+      --bg-card-hover: #1b2744;
+      --lavender: #c4b5fd;
+      --lavender-soft: #ddd6fe;
+      --lavender-glow: rgba(196, 181, 253, 0.14);
+      --border-subtle: rgba(196, 181, 253, 0.16);
+      --border-strong: rgba(196, 181, 253, 0.42);
+      --text-primary: #ffffff;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --sun-text: #fde68a;
+      --sun-bg: rgba(251, 191, 36, 0.12);
+      --sun-border: rgba(251, 191, 36, 0.35);
+
+      --shade-text: #a5b4fc;
+      --shade-bg: rgba(129, 140, 248, 0.12);
+      --shade-border: rgba(129, 140, 248, 0.35);
+
+      --sleep-text: #6ee7b7;
+      --sleep-bg: rgba(52, 211, 153, 0.12);
+      --sleep-border: rgba(52, 211, 153, 0.35);
+
+      --red-text: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.12);
+      --red-border: rgba(248, 113, 113, 0.4);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --max-width: 1060px;
+      --transition: 0.25s ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Helvetica, Arial, sans-serif;
+      background-color: var(--bg-navy);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(circle at 18% 8%, rgba(139, 92, 246, 0.14), transparent 36%),
+        radial-gradient(circle at 82% 18%, rgba(196, 181, 253, 0.08), transparent 32%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 14, 26, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(196, 181, 253, 0.22), rgba(139, 92, 246, 0.25));
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      color: var(--lavender);
+      flex-shrink: 0;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.3rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--lavender);
+    }
+
+    .nav-cta {
+      display: none;
+    }
+
+    .mobile-back-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--lavender);
+      padding: 0.45rem 0.9rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      background: var(--lavender-glow);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.88rem 1.5rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform var(--transition), background-color var(--transition),
+        box-shadow var(--transition), border-color var(--transition);
+      text-align: center;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--lavender);
+      outline-offset: 3px;
+    }
+
+    .btn-primary {
+      background: var(--lavender);
+      color: #090e1a;
+      box-shadow: 0 10px 28px rgba(196, 181, 253, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--lavender-soft);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--lavender-glow);
+      border-color: var(--lavender);
+    }
+
+    .btn-sm {
+      padding: 0.65rem 1.15rem;
+      font-size: 0.86rem;
+    }
+
+    /* Main */
+    main {
+      flex: 1;
+      padding: 2.75rem 0 4.5rem;
+    }
+
+    .page-header {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 2rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--lavender);
+      margin-bottom: 0.65rem;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 5vw, 2.75rem);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    /* General Guidance Banner */
+    .guidance-banner {
+      max-width: 760px;
+      margin: 0 auto 1.75rem;
+      padding: 0.85rem 1.15rem;
+      border-radius: var(--radius-sm);
+      background: rgba(196, 181, 253, 0.1);
+      border: 1px solid var(--border-strong);
+      color: var(--lavender-soft);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    /* Mode Switcher Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      max-width: 520px;
+      margin: 0 auto 2rem;
+      padding: 0.4rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+    }
+
+    .mode-tab {
+      padding: 0.75rem 1rem;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .mode-tab[aria-selected="true"] {
+      background: var(--lavender);
+      color: #090e1a;
+    }
+
+    .mode-tab:focus-visible {
+      outline: 2px solid var(--lavender);
+      outline-offset: 2px;
+    }
+
+    .mode-panel {
+      display: none;
+    }
+
+    .mode-panel.active {
+      display: block;
+    }
+
+    /* Layout Grid */
+    .planner-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 1.15rem;
+    }
+
+    /* Forms */
+    .form-stack {
+      display: grid;
+      gap: 1.05rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 0.82rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-navy-elevated);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.96rem;
+      color-scheme: dark;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--lavender);
+      box-shadow: 0 0 0 3px rgba(196, 181, 253, 0.2);
+    }
+
+    .error-banner {
+      display: none;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red-text);
+      font-size: 0.88rem;
+    }
+
+    .error-banner.visible {
+      display: block;
+    }
+
+    /* Output Area */
+    .summary-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--lavender-glow);
+      border: 1px solid var(--border-strong);
+      color: var(--lavender);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+    }
+
+    .summary-text {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .days-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .day-card {
+      background: var(--bg-navy-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+    }
+
+    .day-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .day-card-header h3 {
+      font-size: 1rem;
+      color: var(--text-primary);
+    }
+
+    .day-date {
+      font-size: 0.8rem;
+      color: var(--lavender);
+      font-weight: 500;
+    }
+
+    .cue-list {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .cue-item {
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.9rem;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+    }
+
+    .cue-item strong {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.2rem;
+    }
+
+    .cue-item.sun {
+      background: var(--sun-bg);
+      border-color: var(--sun-border);
+      color: var(--text-secondary);
+    }
+
+    .cue-item.sun strong {
+      color: var(--sun-text);
+    }
+
+    .cue-item.shade {
+      background: var(--shade-bg);
+      border-color: var(--shade-border);
+      color: var(--text-secondary);
+    }
+
+    .cue-item.shade strong {
+      color: var(--shade-text);
+    }
+
+    .cue-item.sleep {
+      background: var(--sleep-bg);
+      border-color: var(--sleep-border);
+      color: var(--text-secondary);
+    }
+
+    .cue-item.sleep strong {
+      color: var(--sleep-text);
+    }
+
+    /* Shift-Work Cards */
+    .shift-blocks {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .shift-block {
+      background: var(--bg-navy-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+    }
+
+    .shift-block h3 {
+      font-size: 1rem;
+      color: var(--lavender);
+      margin-bottom: 0.45rem;
+    }
+
+    .shift-time-highlight {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .shift-block p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .inline-disclaimer {
+      margin-top: 1.25rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      background: rgba(17, 25, 44, 0.78);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .ad-slot { margin: 2rem auto 0; min-height: 100px; display: grid; place-items: center; border-radius: var(--radius-md); border: 1px dashed var(--border-strong); background: rgba(17, 25, 44, 0.55); color: var(--text-muted); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+    @media print { .ad-slot { display: none !important; } }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      background: #060a14;
+      padding: 2.5rem 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      justify-content: space-between;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--lavender);
+    }
+
+    .disclaimer-box {
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius-sm);
+      background: rgba(17, 25, 44, 0.75);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    .copyright {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Breakpoints */
+    @media (min-width: 768px) {
+      .mobile-back-link {
+        display: none;
+      }
+
+      .nav-links {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: inline-flex;
+      }
+
+      main {
+        padding: 4rem 0 5.5rem;
+      }
+
+      .planner-grid {
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 1.75rem;
+      }
+
+      .card {
+        padding: 1.85rem;
+      }
+
+      .footer-top {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="SleepReset Online Sleep Coaching Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          SleepReset
+          <span>Online Sleep Coaching</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html#how-it-works">How it works</a>
+        <a href="sleep-efficiency-calculator.html">Sleep Calculator</a>
+        <a href="sleep-diary.html">7-Day Diary</a>
+        <a href="sleep-assessment.html">Free Assessment</a>
+        <a href="jet-lag-shift-planner.html" aria-current="page">Jet Lag &amp; Shift</a>
+        <a href="index.html#pricing">Pricing</a>
+      </nav>
+
+      <a href="index.html#pricing" class="btn btn-primary btn-sm nav-cta">View Programs</a>
+      <a href="index.html" class="mobile-back-link">&larr; Home</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <span class="eyebrow">Circadian Reset Tool</span>
+        <h1>Jet Lag &amp; Shift-Work Planner</h1>
+        <p class="subtitle">
+          Create a practical 3-day light and sleep transition schedule for cross-timezone travel,
+          or switch to Shift-Work Mode for a tailored sleep window and nap plan.
+        </p>
+      </div>
+
+      <div class="guidance-banner" role="note">
+        <strong>General guidance only — not medical advice.</strong> Use these schedules as practical
+        habit support, and consult a doctor if you experience chronic fatigue or a sleep disorder.
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="mode-tabs" role="tablist" aria-label="Planner mode">
+        <button
+          type="button"
+          class="mode-tab"
+          id="tab-jetlag"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-jetlag"
+        >
+          Jet Lag Mode
+        </button>
+        <button
+          type="button"
+          class="mode-tab"
+          id="tab-shift"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-shift"
+        >
+          Shift-Work Mode
+        </button>
+      </div>
+
+      <!-- JET LAG MODE PANEL -->
+      <section
+        id="panel-jetlag"
+        class="mode-panel active"
+        role="tabpanel"
+        aria-labelledby="tab-jetlag"
+      >
+        <div class="planner-grid">
+          <div class="card">
+            <h2>Trip details</h2>
+            <form id="jetlag-form" class="form-stack" novalidate>
+              <div class="field">
+                <label for="home-tz">Home timezone</label>
+                <select id="home-tz" required></select>
+              </div>
+
+              <div class="field">
+                <label for="dest-tz">Destination timezone</label>
+                <select id="dest-tz" required></select>
+              </div>
+
+              <div class="field">
+                <label for="travel-date">Travel date</label>
+                <input type="date" id="travel-date" required />
+              </div>
+
+              <div class="field">
+                <label for="usual-bedtime">Usual bedtime at home</label>
+                <input type="time" id="usual-bedtime" value="23:00" required />
+              </div>
+
+              <div id="jetlag-error" class="error-banner" role="alert"></div>
+
+              <button type="submit" class="btn btn-primary">
+                Generate 3-day schedule
+              </button>
+            </form>
+
+            <p class="inline-disclaimer">
+              General guidance only, not medical advice. Timing uses bright natural daylight and
+              dim evening light to gently shift your body clock.
+            </p>
+          </div>
+
+          <div class="card" aria-live="polite">
+            <h2>Your 3-day light &amp; sleep schedule</h2>
+            <div id="jetlag-summary-pill" class="summary-pill">5 hours ahead &bull; Eastward</div>
+            <p id="jetlag-summary-text" class="summary-text"></p>
+
+            <div id="jetlag-days" class="days-grid"></div>
+
+            <p class="inline-disclaimer">
+              <strong>Reminder:</strong> This schedule provides general circadian guidance, not medical advice.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHIFT-WORK MODE PANEL -->
+      <section
+        id="panel-shift"
+        class="mode-panel"
+        role="tabpanel"
+        aria-labelledby="tab-shift"
+      >
+        <div class="planner-grid">
+          <div class="card">
+            <h2>Your shift hours</h2>
+            <form id="shift-form" class="form-stack" novalidate>
+              <div class="field">
+                <label for="shift-start">Shift start time</label>
+                <input type="time" id="shift-start" value="22:00" required />
+              </div>
+
+              <div class="field">
+                <label for="shift-end">Shift end time</label>
+                <input type="time" id="shift-end" value="06:00" required />
+              </div>
+
+              <div id="shift-error" class="error-banner" role="alert"></div>
+
+              <button type="submit" class="btn btn-primary">
+                Generate sleep &amp; nap plan
+              </button>
+            </form>
+
+            <p class="inline-disclaimer">
+              General guidance only, not medical advice. If shift work leaves you dangerously
+              drowsy while driving or working, seek medical evaluation.
+            </p>
+          </div>
+
+          <div class="card" aria-live="polite">
+            <h2>Recommended sleep window &amp; nap plan</h2>
+            <div id="shift-badge" class="summary-pill">Overnight Shift &bull; 8h 00m</div>
+            <p id="shift-intro" class="summary-text"></p>
+
+            <div class="shift-blocks">
+              <div class="shift-block">
+                <h3>Recommended main sleep window</h3>
+                <div id="shift-sleep-window" class="shift-time-highlight">7:15 AM &ndash; 2:45 PM</div>
+                <p id="shift-sleep-notes"></p>
+              </div>
+
+              <div class="shift-block">
+                <h3>Recommended nap plan</h3>
+                <div id="shift-nap-window" class="shift-time-highlight">7:30 PM &ndash; 9:00 PM</div>
+                <p id="shift-nap-notes"></p>
+              </div>
+
+              <div class="shift-block">
+                <h3>Light &amp; caffeine timing</h3>
+                <p id="shift-light-notes"></p>
+              </div>
+            </div>
+
+            <p class="inline-disclaimer">
+              <strong>Reminder:</strong> General guidance only, not medical advice.
+            </p>
+          </div>
+        </div>
+      </section>
+      <aside class="ad-slot" aria-label="Advertisement">Advertisement</aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <a href="index.html" class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span class="brand-text">
+            SleepReset
+            <span>Online Sleep Coaching</span>
+          </span>
+        </a>
+
+        <nav class="footer-links" aria-label="Footer Navigation">
+          <a href="index.html">Home</a>
+          <a href="sleep-efficiency-calculator.html">Sleep efficiency calculator</a>
+          <a href="sleep-diary.html">7-Day Diary</a>
+          <a href="sleep-assessment.html">Free assessment</a>
+          <a href="index.html#pricing">Pricing</a>
+        </nav>
+      </div>
+
+      <div class="disclaimer-box" role="note">
+        <strong>Notice:</strong> This planner provides general guidance only, not medical advice.
+        SleepReset provides behavioural sleep coaching, not medical diagnosis or treatment. If you
+        have a sleep disorder, consult a doctor.
+      </div>
+
+      <p class="copyright">
+        &copy; 2026 SleepReset — Online Sleep Coaching. Serving adults in the US, UK, Canada, and Australia.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const TIMEZONES = [
+        { id: "America/Los_Angeles", label: "US & Canada Pacific (Los Angeles / Vancouver)", fallbackOffset: -480 },
+        { id: "America/Denver", label: "US & Canada Mountain (Denver / Calgary)", fallbackOffset: -420 },
+        { id: "America/Chicago", label: "US & Canada Central (Chicago / Winnipeg)", fallbackOffset: -360 },
+        { id: "America/New_York", label: "US & Canada Eastern (New York / Toronto)", fallbackOffset: -300 },
+        { id: "Europe/London", label: "United Kingdom (London, GMT/BST)", fallbackOffset: 0 },
+        { id: "Europe/Paris", label: "Central Europe (Paris / Berlin / Amsterdam)", fallbackOffset: 60 },
+        { id: "Asia/Dubai", label: "Gulf Standard Time (Dubai)", fallbackOffset: 240 },
+        { id: "Asia/Karachi", label: "Pakistan Standard Time (Karachi / Islamabad)", fallbackOffset: 300 },
+        { id: "Asia/Singapore", label: "Singapore / Hong Kong", fallbackOffset: 480 },
+        { id: "Asia/Tokyo", label: "Japan Standard Time (Tokyo)", fallbackOffset: 540 },
+        { id: "Australia/Perth", label: "Australia Western (Perth)", fallbackOffset: 480 },
+        { id: "Australia/Sydney", label: "Australia Eastern (Sydney / Melbourne)", fallbackOffset: 660 },
+        { id: "Pacific/Auckland", label: "New Zealand (Auckland)", fallbackOffset: 780 }
+      ];
+
+      // Tab Switching
+      const tabJetlag = document.getElementById("tab-jetlag");
+      const tabShift = document.getElementById("tab-shift");
+      const panelJetlag = document.getElementById("panel-jetlag");
+      const panelShift = document.getElementById("panel-shift");
+
+      function activateTab(mode) {
+        const isJetlag = mode === "jetlag";
+        tabJetlag.setAttribute("aria-selected", String(isJetlag));
+        tabShift.setAttribute("aria-selected", String(!isJetlag));
+        panelJetlag.classList.toggle("active", isJetlag);
+        panelShift.classList.toggle("active", !isJetlag);
+      }
+
+      tabJetlag.addEventListener("click", () => activateTab("jetlag"));
+      tabShift.addEventListener("click", () => activateTab("shift"));
+
+      // Time & Date Helpers
+      function parseTimeToMins(str) {
+        if (!str || !str.includes(":")) return null;
+        const [h, m] = str.split(":").map((n) => parseInt(n, 10));
+        if (Number.isNaN(h) || Number.isNaN(m)) return null;
+        return h * 60 + m;
+      }
+
+      function formatClock(minsFromMidnight) {
+        const norm = ((Math.round(minsFromMidnight) % 1440) + 1440) % 1440;
+        const h24 = Math.floor(norm / 60);
+        const m = norm % 60;
+        const suffix = h24 >= 12 ? "PM" : "AM";
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        return h12 + ":" + String(m).padStart(2, "0") + " " + suffix;
+      }
+
+      function formatDuration(mins) {
+        const h = Math.floor(mins / 60);
+        const m = Math.round(mins % 60);
+        return h + "h " + String(m).padStart(2, "0") + "m";
+      }
+
+      function getOffsetMinutesOnDate(tzId, dateStr, fallbackOffset) {
+        try {
+          const [y, m, d] = dateStr.split("-").map((n) => parseInt(n, 10));
+          const refDate = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+          const parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: tzId,
+            timeZoneName: "shortOffset"
+          }).formatToParts(refDate);
+          const offsetPart = parts.find((p) => p.type === "timeZoneName");
+          if (offsetPart) {
+            const val = offsetPart.value;
+            if (val === "GMT" || val === "UTC") return 0;
+            const match = val.match(/([+-])(\d{1,2})(?::(\d{2}))?/);
+            if (match) {
+              const sign = match[1] === "-" ? -1 : 1;
+              const hrs = parseInt(match[2], 10);
+              const mins = match[3] ? parseInt(match[3], 10) : 0;
+              return sign * (hrs * 60 + mins);
+            }
+          }
+        } catch (err) {
+          // Use fallback offset below
+        }
+        return fallbackOffset;
+      }
+
+      function addDaysToDateStr(dateStr, offsetDays) {
+        const [y, m, d] = dateStr.split("-").map((n) => parseInt(n, 10));
+        const dt = new Date(Date.UTC(y, m - 1, d + offsetDays));
+        return dt.toLocaleDateString(undefined, {
+          weekday: "short",
+          month: "short",
+          day: "numeric",
+          timeZone: "UTC"
+        });
+      }
+
+      // JET LAG LOGIC
+      const homeTzSelect = document.getElementById("home-tz");
+      const destTzSelect = document.getElementById("dest-tz");
+      const travelDateInput = document.getElementById("travel-date");
+      const usualBedtimeInput = document.getElementById("usual-bedtime");
+      const jetlagForm = document.getElementById("jetlag-form");
+      const jetlagError = document.getElementById("jetlag-error");
+      const jetlagSummaryPill = document.getElementById("jetlag-summary-pill");
+      const jetlagSummaryText = document.getElementById("jetlag-summary-text");
+      const jetlagDaysEl = document.getElementById("jetlag-days");
+
+      function populateTimezoneSelects() {
+        TIMEZONES.forEach((tz) => {
+          const opt1 = document.createElement("option");
+          opt1.value = tz.id;
+          opt1.textContent = tz.label;
+          homeTzSelect.appendChild(opt1);
+
+          const opt2 = document.createElement("option");
+          opt2.value = tz.id;
+          opt2.textContent = tz.label;
+          destTzSelect.appendChild(opt2);
+        });
+
+        homeTzSelect.value = "America/New_York";
+        destTzSelect.value = "Europe/London";
+
+        const tomorrow = new Date(Date.now() + 86400000);
+        const yyyy = tomorrow.getFullYear();
+        const mm = String(tomorrow.getMonth() + 1).padStart(2, "0");
+        const dd = String(tomorrow.getDate()).padStart(2, "0");
+        travelDateInput.value = yyyy + "-" + mm + "-" + dd;
+      }
+
+      function generateJetLagSchedule() {
+        jetlagError.classList.remove("visible");
+
+        const homeId = homeTzSelect.value;
+        const destId = destTzSelect.value;
+        const dateStr = travelDateInput.value;
+        const bedMins = parseTimeToMins(usualBedtimeInput.value);
+
+        if (!dateStr || bedMins === null) {
+          jetlagError.textContent = "Please choose a valid travel date and usual bedtime.";
+          jetlagError.classList.add("visible");
+          return;
+        }
+
+        const homeObj = TIMEZONES.find((t) => t.id === homeId);
+        const destObj = TIMEZONES.find((t) => t.id === destId);
+        const homeOffset = getOffsetMinutesOnDate(homeId, dateStr, homeObj.fallbackOffset);
+        const destOffset = getOffsetMinutesOnDate(destId, dateStr, destObj.fallbackOffset);
+
+        let diffMins = destOffset - homeOffset;
+        // Choose shortest circadian path across the 24-hour clock
+        if (diffMins > 720) diffMins -= 1440;
+        if (diffMins < -720) diffMins += 1440;
+
+        const diffHours = +(diffMins / 60).toFixed(1);
+        const absHours = Math.abs(diffHours);
+        const SLEEP_LEN = 480; // 8 hours
+        const usualWakeMins = (bedMins + SLEEP_LEN) % 1440;
+
+        let days = [];
+
+        if (absHours <= 1) {
+          jetlagSummaryPill.textContent =
+            absHours === 0 ? "Same timezone \u2022 Minimal adjustment" : absHours + " hour difference \u2022 Easy shift";
+          jetlagSummaryText.textContent =
+            "Your destination is within 1 hour of your home clock, so significant jet lag is unlikely. Stick close to your usual sleep schedule and get natural daylight each morning.";
+
+          days = [
+            {
+              title: "Day 1: Day before travel",
+              dateLabel: addDaysToDateStr(dateStr, -1),
+              seek: "Get 20\u201330 minutes of bright morning daylight between " + formatClock(usualWakeMins) + " and " + formatClock(usualWakeMins + 120) + ".",
+              avoid: "Dim bright overhead lights and screens after " + formatClock(bedMins - 60) + ".",
+              sleep: "Sleep at your usual time: " + formatClock(bedMins) + " \u2013 " + formatClock(usualWakeMins) + " (home time)."
+            },
+            {
+              title: "Day 2: Travel day",
+              dateLabel: addDaysToDateStr(dateStr, 0),
+              seek: "Spend time in natural daylight once you arrive, and eat meals on destination local time.",
+              avoid: "Avoid long naps after arriving (keep any nap under 20 minutes before mid-afternoon).",
+              sleep: "Go to bed around " + formatClock(bedMins) + " destination time to lock into the local schedule."
+            },
+            {
+              title: "Day 3: First full day at destination",
+              dateLabel: addDaysToDateStr(dateStr, 1),
+              seek: "Step outside for bright morning sunlight within 1 hour of waking (" + formatClock(usualWakeMins) + ").",
+              avoid: "Keep evenings calm and low-light after " + formatClock(bedMins - 60) + ".",
+              sleep: "Sleep " + formatClock(bedMins) + " \u2013 " + formatClock(usualWakeMins) + " destination time."
+            }
+          ];
+        } else if (diffMins > 0) {
+          // Eastward (destination is ahead -> advance body clock earlier)
+          jetlagSummaryPill.textContent = absHours + " hours ahead \u2022 Eastward (advance clock)";
+          jetlagSummaryText.textContent =
+            "You are travelling eastward, which asks you to fall asleep and wake up earlier than usual. Bright morning light paired with dim evenings helps pull your body clock forward.";
+
+          const step1 = Math.min(60, Math.round(diffMins / 3));
+          const step2 = Math.min(120, Math.round((diffMins * 2) / 3));
+
+          const d1Bed = bedMins - step1;
+          const d1Wake = d1Bed + SLEEP_LEN;
+          const d2Bed = bedMins - step2;
+          const d2Wake = d2Bed + SLEEP_LEN;
+
+          days = [
+            {
+              title: "Day 1: Day before travel (Home time)",
+              dateLabel: addDaysToDateStr(dateStr, -1),
+              seek: "Seek bright outdoor light right after waking: " + formatClock(d1Wake) + " \u2013 " + formatClock(d1Wake + 90) + ".",
+              avoid: "Avoid bright light and overhead screens in the evening after " + formatClock(d1Bed - 90) + ".",
+              sleep: "Shift 1 hour earlier: aim to sleep " + formatClock(d1Bed) + " \u2013 " + formatClock(d1Wake) + " (home time)."
+            },
+            {
+              title: "Day 2: Travel day",
+              dateLabel: addDaysToDateStr(dateStr, 0),
+              seek: "Get bright light during your shifted morning (" + formatClock(d2Wake) + " \u2013 " + formatClock(d2Wake + 90) + " home time). Once airborne, switch your watch to destination time.",
+              avoid: "Avoid bright cabin screens or sunlight during your destination night. Use an eye mask or sunglasses if landing during dark-period hours.",
+              sleep: "Target an earlier rest window starting around " + formatClock(d2Bed) + " home time (or sleep on the plane if it matches destination night)."
+            },
+            {
+              title: "Day 3: First full day at destination (Local time)",
+              dateLabel: addDaysToDateStr(dateStr, 1),
+              seek: "Get 30\u201345 minutes of bright morning daylight around " + formatClock(usualWakeMins + 60) + " \u2013 " + formatClock(usualWakeMins + 180) + " local time to anchor your clock.",
+              avoid: "Avoid early-dawn light if you wake before 6:00 AM local time, and dim screens after " + formatClock(bedMins - 60) + " local time.",
+              sleep: "Hold out until local bedtime: sleep around " + formatClock(bedMins) + " \u2013 " + formatClock(usualWakeMins) + " destination time (if exhausted earlier, take a single 20-min afternoon nap only)."
+            }
+          ];
+        } else {
+          // Westward (destination is behind -> delay body clock later)
+          jetlagSummaryPill.textContent = absHours + " hours behind \u2022 Westward (delay clock)";
+          jetlagSummaryText.textContent =
+            "You are travelling westward, which asks you to stay up later and sleep in slightly longer. Late-afternoon and early-evening bright light helps push your body clock later.";
+
+          const step1 = Math.min(60, Math.round(Math.abs(diffMins) / 3));
+          const step2 = Math.min(120, Math.round((Math.abs(diffMins) * 2) / 3));
+
+          const d1Bed = bedMins + step1;
+          const d1Wake = d1Bed + SLEEP_LEN;
+          const d2Bed = bedMins + step2;
+          const d2Wake = d2Bed + SLEEP_LEN;
+
+          days = [
+            {
+              title: "Day 1: Day before travel (Home time)",
+              dateLabel: addDaysToDateStr(dateStr, -1),
+              seek: "Get bright outdoor light in the late afternoon / early evening: " + formatClock(d1Bed - 300) + " \u2013 " + formatClock(d1Bed - 150) + ".",
+              avoid: "Avoid bright morning sunlight for the first 60\u201390 minutes after waking (keep curtains dim or wear sunglasses until " + formatClock(d1Wake + 60) + ").",
+              sleep: "Push bedtime later: sleep " + formatClock(d1Bed) + " \u2013 " + formatClock(d1Wake) + " (home time)."
+            },
+            {
+              title: "Day 2: Travel day",
+              dateLabel: addDaysToDateStr(dateStr, 0),
+              seek: "Seek bright light during the destination afternoon once you land to help push your energy into the evening.",
+              avoid: "Avoid bright light if it is still early morning at home. Stay awake through the local afternoon rather than taking a long arrival nap.",
+              sleep: "Stay up until at least " + formatClock(bedMins - 30) + " destination time (matching roughly " + formatClock(d2Bed) + " home time) for your first night."
+            },
+            {
+              title: "Day 3: First full day at destination (Local time)",
+              dateLabel: addDaysToDateStr(dateStr, 1),
+              seek: "Get 30\u201345 minutes of bright late-afternoon sunlight around " + formatClock(bedMins - 360) + " \u2013 " + formatClock(bedMins - 210) + " local time.",
+              avoid: "If you wake up extra early (e.g., 4:00\u20135:00 AM local time), keep lights dim and avoid screens until " + formatClock(usualWakeMins) + " local time.",
+              sleep: "Sleep " + formatClock(bedMins) + " \u2013 " + formatClock(usualWakeMins) + " destination time."
+            }
+          ];
+        }
+
+        jetlagDaysEl.innerHTML = "";
+        days.forEach((day) => {
+          const card = document.createElement("article");
+          card.className = "day-card";
+          card.innerHTML =
+            '<div class="day-card-header">' +
+            "<h3>" + day.title + "</h3>" +
+            '<span class="day-date">' + day.dateLabel + "</span>" +
+            "</div>" +
+            '<div class="cue-list">' +
+            '<div class="cue-item sun"><strong>Seek bright light</strong><span>' + day.seek + "</span></div>" +
+            '<div class="cue-item shade"><strong>Avoid bright light</strong><span>' + day.avoid + "</span></div>" +
+            '<div class="cue-item sleep"><strong>When to sleep</strong><span>' + day.sleep + "</span></div>" +
+            "</div>";
+          jetlagDaysEl.appendChild(card);
+        });
+      }
+
+      jetlagForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        generateJetLagSchedule();
+      });
+
+      // SHIFT-WORK LOGIC
+      const shiftForm = document.getElementById("shift-form");
+      const shiftStartInput = document.getElementById("shift-start");
+      const shiftEndInput = document.getElementById("shift-end");
+      const shiftError = document.getElementById("shift-error");
+
+      const shiftBadge = document.getElementById("shift-badge");
+      const shiftIntro = document.getElementById("shift-intro");
+      const shiftSleepWindow = document.getElementById("shift-sleep-window");
+      const shiftSleepNotes = document.getElementById("shift-sleep-notes");
+      const shiftNapWindow = document.getElementById("shift-nap-window");
+      const shiftNapNotes = document.getElementById("shift-nap-notes");
+      const shiftLightNotes = document.getElementById("shift-light-notes");
+
+      function generateShiftPlan() {
+        shiftError.classList.remove("visible");
+
+        const startMins = parseTimeToMins(shiftStartInput.value);
+        const endMins = parseTimeToMins(shiftEndInput.value);
+
+        if (startMins === null || endMins === null) {
+          shiftError.textContent = "Please enter both a shift start time and end time.";
+          shiftError.classList.add("visible");
+          return;
+        }
+
+        if (startMins === endMins) {
+          shiftError.textContent = "Shift end time must be different from shift start time.";
+          shiftError.classList.add("visible");
+          return;
+        }
+
+        let shiftDuration = endMins - startMins;
+        if (shiftDuration < 0) shiftDuration += 1440;
+
+        // Classify shift based on when it runs and ends
+        const crossesMidnight = endMins < startMins;
+        const endsMorning = endMins >= 240 && endMins <= 690; // 04:00 - 11:30
+        const endsLateNight = endMins >= 1320 || endMins < 240; // 22:00 - 03:59
+        const startsEarlyMorning = !crossesMidnight && startMins >= 240 && startMins <= 450; // 04:00 - 07:30
+
+        if (crossesMidnight && endsMorning) {
+          // Overnight / Night Shift
+          const sleepStart = endMins + 75; // 75 min commute + wind-down
+          const sleepLen = shiftDuration >= 660 ? 420 : 450; // 7h if 11h+ shift, else 7.5h
+          const sleepEnd = sleepStart + sleepLen;
+
+          const napStart = startMins - 150; // 2.5h before shift start
+          const napEnd = napStart + 90; // 90-min full sleep cycle prophylactic nap
+
+          shiftBadge.textContent = "Overnight Shift \u2022 " + formatDuration(shiftDuration);
+          shiftIntro.textContent =
+            "For overnight shifts, getting into a dark bedroom quickly after work—while protecting against morning sunlight on your commute home—is key to consolidated daytime sleep.";
+
+          shiftSleepWindow.textContent = formatClock(sleepStart) + " \u2013 " + formatClock(sleepEnd);
+          shiftSleepNotes.textContent =
+            "Aim for " + formatDuration(sleepLen) + " of uninterrupted daytime sleep starting about 75 minutes after your shift ends. Keep your room pitch dark (blackout curtains or eye mask), cool, and use white noise or earplugs.";
+
+          shiftNapWindow.textContent = formatClock(napStart) + " \u2013 " + formatClock(napEnd) + " (90 mins)";
+          shiftNapNotes.textContent =
+            "Take a 90-minute pre-shift nap (" + formatClock(napStart) + " \u2013 " + formatClock(napEnd) + ") to bank alertness before heading in. If allowed on shift, a brief 15\u201320 minute break nap before 3:00 AM can also reduce overnight fatigue.";
+
+          shiftLightNotes.textContent =
+            "Wear dark sunglasses on the commute home after " + formatClock(endMins) + " so morning daylight does not signal your brain to wake up. Get bright light during the first half of your shift, and stop caffeine by " + formatClock(sleepStart - 300) + " (5 hours before bedtime).";
+        } else if (endsLateNight) {
+          // Evening / Swing Shift
+          const sleepStart = endMins + 60;
+          const sleepEnd = sleepStart + 450; // 7.5 hours
+          const napStart = startMins - 240;
+          const napEnd = napStart + 20;
+
+          shiftBadge.textContent = "Evening / Swing Shift \u2022 " + formatDuration(shiftDuration);
+          shiftIntro.textContent =
+            "Evening shifts align fairly closely with a natural late-night schedule. Going to bed within an hour of getting home protects a full 7.5-hour sleep window.";
+
+          shiftSleepWindow.textContent = formatClock(sleepStart) + " \u2013 " + formatClock(sleepEnd);
+          shiftSleepNotes.textContent =
+            "Allow 60 minutes after clocking out to eat lightly and unwind in dim light, then sleep " + formatDuration(450) + " until " + formatClock(sleepEnd) + ".";
+
+          shiftNapWindow.textContent = "Optional: " + formatClock(napStart) + " \u2013 " + formatClock(napEnd) + " (20 mins)";
+          shiftNapNotes.textContent =
+            "If you feel sluggish before work, take a single 20-minute power nap at least 4 hours before your shift begins. Skip napping if you are already getting 7+ hours overnight.";
+
+          shiftLightNotes.textContent =
+            "Get bright daylight soon after waking around " + formatClock(sleepEnd) + ". Keep caffeine limited to the first half of your shift (cut off by " + formatClock(sleepStart - 360) + ").";
+        } else if (startsEarlyMorning) {
+          // Early Morning Shift
+          const sleepEnd = startMins - 60; // 1h prep before shift
+          const sleepStart = sleepEnd - 450; // 7.5h sleep
+          const napStart = endMins + 30;
+          const napEnd = napStart + 20;
+
+          shiftBadge.textContent = "Early Morning Shift \u2022 " + formatDuration(shiftDuration);
+          shiftIntro.textContent =
+            "Very early shifts require protecting an earlier bedtime and avoiding late-afternoon naps that steal your evening sleep drive.";
+
+          shiftSleepWindow.textContent = formatClock(sleepStart) + " \u2013 " + formatClock(sleepEnd);
+          shiftSleepNotes.textContent =
+            "To wake up 60 minutes before your shift with 7.5 hours of rest, begin winding down 45 minutes before " + formatClock(sleepStart) + " in a dark, quiet room.";
+
+          shiftNapWindow.textContent = "Optional: " + formatClock(napStart) + " \u2013 " + formatClock(napEnd) + " (20 mins)";
+          shiftNapNotes.textContent =
+            "If your night was cut short, take a brief 20-minute recovery nap shortly after your shift ends—and avoid napping after 2:30 PM so you can still fall asleep on time at " + formatClock(sleepStart) + ".";
+
+          shiftLightNotes.textContent =
+            "Use bright indoor light (or morning sunlight once risen) immediately upon waking at " + formatClock(sleepEnd) + ". Stop caffeine at least 8 hours before " + formatClock(sleepStart) + ".";
+        } else {
+          // Standard Daytime Shift
+          const sleepEnd = startMins - 60;
+          const sleepStart = sleepEnd - 450;
+
+          shiftBadge.textContent = "Daytime Shift \u2022 " + formatDuration(shiftDuration);
+          shiftIntro.textContent =
+            "Your shift aligns naturally with daytime alertness and nighttime sleep. Focus on a steady wake time and an uncluttered evening wind-down.";
+
+          shiftSleepWindow.textContent = formatClock(sleepStart) + " \u2013 " + formatClock(sleepEnd);
+          shiftSleepNotes.textContent =
+            "Aim for 7.5 hours of nighttime sleep ending 60 minutes before your shift starts, keeping weekends within 30\u201345 minutes of this window.";
+
+          shiftNapWindow.textContent = "No daily nap needed (max 20 mins before 2:00 PM)";
+          shiftNapNotes.textContent =
+            "Skip daytime naps when possible so your natural sleep drive stays strong for " + formatClock(sleepStart) + ". If needed after a poor night, keep a nap to 20 minutes before 2:00 PM.";
+
+          shiftLightNotes.textContent =
+            "Get 20 minutes of outdoor morning light soon after " + formatClock(sleepEnd) + ", stop caffeine by early afternoon, and dim screens 45 minutes before bed.";
+        }
+      }
+
+      shiftForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        generateShiftPlan();
+      });
+
+      populateTimezoneSelects();
+      generateJetLagSchedule();
+      generateShiftPlan();
+    })();
+  </script>
+</body>
+</html>

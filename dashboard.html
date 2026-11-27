@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Dashboard — SleepReset Client Portal</title>
+  <meta
+    name="description"
+    content="SleepReset client dashboard: view your 7-day sleep efficiency trend, track your evening wind-down checklist, and book your 1-to-1 coaching call."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-navy: #090e1a;
+      --bg-navy-elevated: #11192c;
+      --bg-card: #162038;
+      --bg-card-hover: #1b2744;
+      --lavender: #c4b5fd;
+      --lavender-soft: #ddd6fe;
+      --lavender-glow: rgba(196, 181, 253, 0.14);
+      --border-subtle: rgba(196, 181, 253, 0.16);
+      --border-strong: rgba(196, 181, 253, 0.42);
+      --text-primary: #ffffff;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --green-text: #34d399;
+      --green-bg: rgba(52, 211, 153, 0.14);
+      --green-border: rgba(52, 211, 153, 0.4);
+
+      --amber-text: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.14);
+      --amber-border: rgba(251, 191, 36, 0.4);
+
+      --red-text: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.14);
+      --red-border: rgba(248, 113, 113, 0.4);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --max-width: 1120px;
+      --transition: 0.25s ease;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Helvetica, Arial, sans-serif;
+      background-color: var(--bg-navy);
+      color: var(--text-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-image:
+        radial-gradient(circle at 18% 8%, rgba(139, 92, 246, 0.14), transparent 36%),
+        radial-gradient(circle at 82% 18%, rgba(196, 181, 253, 0.08), transparent 32%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 14, 26, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(196, 181, 253, 0.22), rgba(139, 92, 246, 0.25));
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      color: var(--lavender);
+      flex-shrink: 0;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.3rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--lavender);
+    }
+
+    .nav-cta {
+      display: none;
+    }
+
+    .mobile-back-link {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--lavender);
+      padding: 0.45rem 0.9rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      background: var(--lavender-glow);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.88rem 1.5rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform var(--transition), background-color var(--transition),
+        box-shadow var(--transition), border-color var(--transition);
+      text-align: center;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--lavender);
+      outline-offset: 3px;
+    }
+
+    .btn-primary {
+      background: var(--lavender);
+      color: #090e1a;
+      box-shadow: 0 10px 28px rgba(196, 181, 253, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--lavender-soft);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--lavender-glow);
+      border-color: var(--lavender);
+    }
+
+    .btn-sm {
+      padding: 0.65rem 1.15rem;
+      font-size: 0.86rem;
+    }
+
+    /* Main */
+    main {
+      flex: 1;
+      padding: 2.5rem 0 4.5rem;
+    }
+
+    .dashboard-top {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--lavender);
+      margin-bottom: 0.45rem;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 5vw, 2.5rem);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 0.45rem;
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 600px;
+    }
+
+    /* Dashboard Grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .stack-col {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .card-header h2 {
+      font-size: 1.18rem;
+      line-height: 1.25;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--lavender-glow);
+      color: var(--lavender);
+    }
+
+    .badge.green {
+      color: var(--green-text);
+      background: var(--green-bg);
+      border-color: var(--green-border);
+    }
+
+    .badge.amber {
+      color: var(--amber-text);
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+    }
+
+    .badge.red {
+      color: var(--red-text);
+      background: var(--red-bg);
+      border-color: var(--red-border);
+    }
+
+    /* Empty State (No Diary Data) */
+    .empty-state {
+      background: var(--bg-navy-elevated);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 2rem 1.35rem;
+      text-align: center;
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--lavender-glow);
+      border: 1px solid var(--border-strong);
+      color: var(--lavender);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 1rem;
+    }
+
+    .empty-state h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .empty-state p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      max-width: 440px;
+      margin: 0 auto 1.25rem;
+    }
+
+    /* Trend KPIs + SVG Chart */
+    .trend-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .kpi-box {
+      background: var(--bg-navy-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 0.75rem;
+      text-align: center;
+    }
+
+    .kpi-box span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-box strong {
+      font-size: 1.25rem;
+      color: var(--text-primary);
+    }
+
+    .kpi-box.green strong {
+      color: var(--green-text);
+    }
+
+    .kpi-box.amber strong {
+      color: var(--amber-text);
+    }
+
+    .kpi-box.red strong {
+      color: var(--red-text);
+    }
+
+    .chart-box {
+      background: var(--bg-navy-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem 0.85rem 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .trend-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .trend-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .text-link {
+      color: var(--lavender);
+      font-weight: 600;
+    }
+
+    .text-link:hover {
+      color: var(--lavender-soft);
+      text-decoration: underline;
+    }
+
+    /* Coaching Call Card */
+    .booking-card {
+      background: linear-gradient(180deg, #1b2542 0%, #141c33 100%);
+      border-color: var(--border-strong);
+    }
+
+    .booking-card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .booking-meta {
+      margin-top: 0.8rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Wind-Down Checklist */
+    .checklist-progress {
+      margin-bottom: 1rem;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+    }
+
+    .progress-meta strong {
+      color: var(--lavender);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-navy-elevated);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #8b5cf6, #c4b5fd);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .checklist-items {
+      display: grid;
+      gap: 0.65rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.85rem 0.95rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-navy-elevated);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .check-item:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 0.18rem;
+      accent-color: var(--lavender);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-text {
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      transition: color var(--transition);
+    }
+
+    .check-item:has(input[type="checkbox"]:checked) {
+      border-color: rgba(196, 181, 253, 0.35);
+      background: rgba(196, 181, 253, 0.08);
+    }
+
+    .check-item:has(input[type="checkbox"]:checked) .check-text {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .checklist-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .saved-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Quick Client Tools */
+    .quick-links-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .quick-link-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-navy-elevated);
+      border: 1px solid var(--border-subtle);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .quick-link-box:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .quick-link-box strong {
+      display: block;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .quick-link-box span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .quick-arrow {
+      color: var(--lavender);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      background: #060a14;
+      padding: 2.5rem 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      justify-content: space-between;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--lavender);
+    }
+
+    .disclaimer-box {
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius-sm);
+      background: rgba(17, 25, 44, 0.75);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    .copyright {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Breakpoints */
+    @media (min-width: 768px) {
+      .mobile-back-link {
+        display: none;
+      }
+
+      .nav-links {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: inline-flex;
+      }
+
+      main {
+        padding: 3.5rem 0 5rem;
+      }
+
+      .dashboard-top {
+        flex-direction: row;
+        align-items: flex-end;
+      }
+
+      .dashboard-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 1.75rem;
+      }
+
+      .card {
+        padding: 1.75rem;
+      }
+
+      .footer-top {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="SleepReset Online Sleep Coaching Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          SleepReset
+          <span>Client Dashboard</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="dashboard.html" aria-current="page">My Dashboard</a>
+        <a href="sleep-diary.html">7-Day Diary</a>
+        <a href="sleep-efficiency-calculator.html">Sleep Calculator</a>
+        <a href="jet-lag-shift-planner.html">Jet Lag &amp; Shift</a>
+        <a href="index.html">Home</a>
+      </nav>
+
+      <a
+        href="https://cal.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary btn-sm nav-cta"
+      >
+        Book coaching call
+      </a>
+      <a href="index.html" class="mobile-back-link">&larr; Home</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- Top Greeting -->
+      <div class="dashboard-top">
+        <div>
+          <span class="eyebrow">Ad-Free Client Portal</span>
+          <h1>My Dashboard</h1>
+          <p class="subtitle">
+            Track your weekly sleep efficiency progress, complete tonight&rsquo;s wind-down routine,
+            and schedule your next 1-to-1 coaching session.
+          </p>
+        </div>
+        <a href="sleep-diary.html" class="btn btn-secondary btn-sm">
+          Log today&rsquo;s sleep &rarr;
+        </a>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- Left Column: Sleep Efficiency Trend + Quick Tools -->
+        <div class="stack-col">
+          <section class="card" aria-labelledby="trend-heading">
+            <div class="card-header">
+              <h2 id="trend-heading">Latest sleep efficiency trend</h2>
+              <span id="trend-badge" class="badge">Awaiting diary data</span>
+            </div>
+
+            <!-- Empty State (shown if no diary data exists yet) -->
+            <div id="diary-empty-state" class="empty-state">
+              <div class="empty-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </div>
+              <h3>Complete your 7-day diary first</h3>
+              <p>
+                Once you log at least one night in your 7-Day Sleep Diary, your latest sleep
+                efficiency trend and weekly progress chart will appear here automatically.
+              </p>
+              <a href="sleep-diary.html" class="btn btn-primary btn-sm">
+                Complete your 7-day diary &rarr;
+              </a>
+            </div>
+
+            <!-- Trend Content (shown when diary data exists) -->
+            <div id="diary-trend-content" style="display: none;">
+              <div class="trend-kpis">
+                <div id="kpi-latest-box" class="kpi-box">
+                  <span>Latest logged</span>
+                  <strong id="kpi-latest">--</strong>
+                </div>
+                <div id="kpi-avg-box" class="kpi-box">
+                  <span>Weekly average</span>
+                  <strong id="kpi-avg">--</strong>
+                </div>
+                <div class="kpi-box">
+                  <span>Days logged</span>
+                  <strong id="kpi-days">0 / 7</strong>
+                </div>
+              </div>
+
+              <div class="chart-box">
+                <svg
+                  id="trend-svg"
+                  class="trend-svg"
+                  viewBox="0 0 560 185"
+                  role="img"
+                  aria-label="Sleep efficiency trend chart across 7 days"
+                ></svg>
+              </div>
+
+              <div class="trend-footer">
+                <span id="trend-summary-text"></span>
+                <a href="sleep-diary.html" class="text-link">Update 7-day diary &rarr;</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="tools-heading">
+            <div class="card-header">
+              <h2 id="tools-heading">Your coaching tools</h2>
+            </div>
+            <div class="quick-links-grid">
+              <a href="sleep-diary.html" class="quick-link-box">
+                <div>
+                  <strong>7-Day Sleep Diary</strong>
+                  <span>Log nightly bedtimes, awakenings &amp; export PDF for your coach</span>
+                </div>
+                <span class="quick-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="sleep-efficiency-calculator.html" class="quick-link-box">
+                <div>
+                  <strong>Sleep Efficiency Calculator</strong>
+                  <span>Check your current CBT-I sleep window adjustment</span>
+                </div>
+                <span class="quick-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a href="jet-lag-shift-planner.html" class="quick-link-box">
+                <div>
+                  <strong>Jet Lag &amp; Shift-Work Planner</strong>
+                  <span>Plan travel transitions or shift recovery</span>
+                </div>
+                <span class="quick-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Book Call + Wind-Down Checklist -->
+        <div class="stack-col">
+          <section class="card booking-card" aria-labelledby="booking-heading">
+            <div class="card-header">
+              <h2 id="booking-heading">Weekly 1-to-1 session</h2>
+              <span class="badge">Coaching</span>
+            </div>
+            <p>
+              Ready to review your sleep efficiency trend and adjust your personal sleep window?
+              Book your weekly video call below and have your latest 7-day diary ready.
+            </p>
+            <a
+              href="https://cal.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              style="width: 100%;"
+            >
+              Book your coaching call
+            </a>
+            <p class="booking-meta">
+              Placeholder link (https://cal.com) &mdash; replace with your personal Cal.com event link later.
+            </p>
+          </section>
+
+          <section class="card" aria-labelledby="checklist-heading">
+            <div class="card-header">
+              <h2 id="checklist-heading">Evening wind-down checklist</h2>
+              <span id="checklist-badge" class="badge">0 / 6</span>
+            </div>
+
+            <div class="checklist-progress">
+              <div class="progress-meta">
+                <span>Tonight&rsquo;s routine</span>
+                <strong id="checklist-percent">0%</strong>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div id="checklist-fill" class="progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="checklist-items" id="checklist-items">
+              <!-- Checklist items rendered via JavaScript -->
+            </div>
+
+            <div class="checklist-footer">
+              <span id="checklist-saved-note" class="saved-note">Saved automatically in this browser</span>
+              <button type="button" id="reset-checklist-btn" class="btn btn-secondary btn-sm">
+                Reset for tonight
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <a href="index.html" class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span class="brand-text">
+            SleepReset
+            <span>Client Dashboard</span>
+          </span>
+        </a>
+
+        <nav class="footer-links" aria-label="Footer Navigation">
+          <a href="index.html">Home</a>
+          <a href="sleep-diary.html">7-Day Diary</a>
+          <a href="sleep-efficiency-calculator.html">Sleep calculator</a>
+          <a href="jet-lag-shift-planner.html">Jet Lag &amp; Shift</a>
+          <a href="sleep-assessment.html">Free assessment</a>
+        </nav>
+      </div>
+
+      <div class="disclaimer-box" role="note">
+        <strong>Notice:</strong> SleepReset provides behavioural sleep coaching, not medical advice.
+        If you have a sleep disorder, consult a doctor.
+      </div>
+
+      <p class="copyright">
+        &copy; 2026 SleepReset — Online Sleep Coaching. Ad-free client workspace.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const DIARY_STORAGE_KEY = "sleepreset_7day_diary_v1";
+      const CHECKLIST_STORAGE_KEY = "sleepreset_winddown_checklist_v1";
+
+      // 1. SLEEP EFFICIENCY TREND FROM SAVED 7-DAY DIARY
+      const emptyStateEl = document.getElementById("diary-empty-state");
+      const trendContentEl = document.getElementById("diary-trend-content");
+      const trendBadgeEl = document.getElementById("trend-badge");
+      const kpiLatestBox = document.getElementById("kpi-latest-box");
+      const kpiLatestEl = document.getElementById("kpi-latest");
+      const kpiAvgBox = document.getElementById("kpi-avg-box");
+      const kpiAvgEl = document.getElementById("kpi-avg");
+      const kpiDaysEl = document.getElementById("kpi-days");
+      const trendSvg = document.getElementById("trend-svg");
+      const trendSummaryText = document.getElementById("trend-summary-text");
+
+      function parseTime(str) {
+        if (!str || !str.includes(":")) return null;
+        const [h, m] = str.split(":").map((n) => parseInt(n, 10));
+        if (Number.isNaN(h) || Number.isNaN(m)) return null;
+        return h * 60 + m;
+      }
+
+      function calculateDayEfficiency(entry) {
+        const bed = parseTime(entry.bedtime);
+        const wake = parseTime(entry.waketime);
+        if (bed === null || wake === null || bed === wake) return null;
+
+        let inBedMins = wake - bed;
+        if (inBedMins < 0) inBedMins += 1440;
+
+        const latency = Math.max(0, parseInt(entry.latency, 10) || 0);
+        const wakeups = Math.max(0, parseInt(entry.wakeups, 10) || 0);
+        const estimatedAwake = latency + wakeups * 15;
+        const asleepMins = Math.max(0, inBedMins - estimatedAwake);
+        return Math.min(100, Math.max(0, Math.round((asleepMins / inBedMins) * 100)));
+      }
+
+      function getBandClass(eff) {
+        if (eff > 85) return "green";
+        if (eff >= 75) return "amber";
+        return "red";
+      }
+
+      function getBandHex(eff) {
+        if (eff > 85) return "#34d399";
+        if (eff >= 75) return "#fbbf24";
+        return "#f87171";
+      }
+
+      function renderTrendChart(dailyValues) {
+        // ViewBox: 560 x 185; plot area x: 42..534, y: 18..146
+        const xLeft = 48;
+        const xRight = 528;
+        const yTop = 18;
+        const yBottom = 148;
+        const plotHeight = yBottom - yTop; // 130px
+        const stepX = (xRight - xLeft) / 6;
+
+        const yForPct = (pct) => yBottom - (pct / 100) * plotHeight;
+
+        let svgMarkup = "";
+
+        // Horizontal reference grid lines (50%, 75%, 85%, 100%)
+        [50, 75, 100].forEach((pct) => {
+          const y = yForPct(pct);
+          svgMarkup +=
+            '<line x1="' + xLeft + '" y1="' + y + '" x2="' + xRight + '" y2="' + y + '" stroke="rgba(196,181,253,0.12)" stroke-width="1" />' +
+            '<text x="8" y="' + (y + 4) + '" fill="#94a3b8" font-size="11" font-family="Inter, sans-serif">' + pct + "%</text>";
+        });
+
+        // 85% CBT-I target line
+        const yTarget = yForPct(85);
+        svgMarkup +=
+          '<line x1="' + xLeft + '" y1="' + yTarget + '" x2="' + xRight + '" y2="' + yTarget + '" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="5 4" />' +
+          '<text x="' + xRight + '" y="' + (yTarget - 6) + '" text-anchor="end" fill="#c4b5fd" font-size="11" font-weight="600" font-family="Inter, sans-serif">85% target</text>';
+
+        // Collect coordinates for logged days
+        const loggedPoints = [];
+        for (let i = 0; i < 7; i++) {
+          const x = xLeft + i * stepX;
+          // Day label
+          svgMarkup +=
+            '<text x="' + x + '" y="172" text-anchor="middle" fill="#94a3b8" font-size="11.5" font-family="Inter, sans-serif">Day ' + (i + 1) + "</text>";
+
+          if (dailyValues[i] !== null) {
+            loggedPoints.push({ x, y: yForPct(dailyValues[i]), val: dailyValues[i], day: i + 1 });
+          }
+        }
+
+        // Draw connecting trend line if 2+ points
+        if (loggedPoints.length >= 2) {
+          const pointsStr = loggedPoints.map((p) => p.x + "," + p.y).join(" ");
+          svgMarkup +=
+            '<polyline fill="none" stroke="#c4b5fd" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" points="' + pointsStr + '" />';
+        }
+
+        // Draw data dots and value labels
+        loggedPoints.forEach((p) => {
+          const col = getBandHex(p.val);
+          svgMarkup +=
+            '<circle cx="' + p.x + '" cy="' + p.y + '" r="6" fill="#090e1a" stroke="' + col + '" stroke-width="3" />' +
+            '<text x="' + p.x + '" y="' + (p.y - 11) + '" text-anchor="middle" fill="' + col + '" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">' + p.val + "%</text>";
+        });
+
+        trendSvg.innerHTML = svgMarkup;
+      }
+
+      function loadDiaryTrend() {
+        let dailyValues = [null, null, null, null, null, null, null];
+
+        try {
+          const raw = localStorage.getItem(DIARY_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              dailyValues = parsed.slice(0, 7).map((entry) =>
+                entry ? calculateDayEfficiency(entry) : null
+              );
+            }
+          }
+        } catch (err) {
+          // Treat storage error as no diary data
+        }
+
+        const logged = dailyValues.filter((v) => v !== null);
+
+        if (logged.length === 0) {
+          emptyStateEl.style.display = "block";
+          trendContentEl.style.display = "none";
+          trendBadgeEl.className = "badge";
+          trendBadgeEl.textContent = "No diary data yet";
+          return;
+        }
+
+        emptyStateEl.style.display = "none";
+        trendContentEl.style.display = "block";
+
+        const latestVal = logged[logged.length - 1];
+        const firstVal = logged[0];
+        const avgVal = Math.round(logged.reduce((acc, v) => acc + v, 0) / logged.length);
+
+        kpiLatestEl.textContent = latestVal + "%";
+        kpiLatestBox.className = "kpi-box " + getBandClass(latestVal);
+
+        kpiAvgEl.textContent = avgVal + "%";
+        kpiAvgBox.className = "kpi-box " + getBandClass(avgVal);
+
+        kpiDaysEl.textContent = logged.length + " / 7";
+
+        if (logged.length === 1) {
+          trendBadgeEl.className = "badge " + getBandClass(latestVal);
+          trendBadgeEl.textContent = "Baseline logged";
+          trendSummaryText.textContent = "Day 1 baseline recorded (" + latestVal + "%). Log more nights to see your trend line.";
+        } else {
+          const delta = latestVal - firstVal;
+          if (delta > 0) {
+            trendBadgeEl.className = "badge green";
+            trendBadgeEl.textContent = "+" + delta + "% trend";
+            trendSummaryText.textContent =
+              "Up " + delta + " percentage points from your first logged night (" + firstVal + "% to " + latestVal + "%).";
+          } else if (delta < 0) {
+            trendBadgeEl.className = "badge amber";
+            trendBadgeEl.textContent = delta + "% trend";
+            trendSummaryText.textContent =
+              "Down " + Math.abs(delta) + " percentage points since your first logged night—review in your next call.";
+          } else {
+            trendBadgeEl.className = "badge " + getBandClass(latestVal);
+            trendBadgeEl.textContent = "Steady at " + latestVal + "%";
+            trendSummaryText.textContent =
+              "Your sleep efficiency has held steady across " + logged.length + " logged days.";
+          }
+        }
+
+        renderTrendChart(dailyValues);
+      }
+
+      // 2. EVENING WIND-DOWN CHECKLIST (SAVED IN BROWSER)
+      const WIND_DOWN_HABITS = [
+        { id: "caffeine", text: "Finished caffeine at least 8\u20139 hours before bedtime" },
+        { id: "worry-dump", text: "Wrote down tomorrow\u2019s tasks or worries (10-min brain dump)" },
+        { id: "screens-dim", text: "Dimmed lights & turned off screens 45 minutes before bed" },
+        { id: "room-prep", text: "Bedroom prepared: cool, pitch dark, and quiet" },
+        { id: "calm-activity", text: "Spent 10 minutes on a calm wind-down (reading or slow breathing)" },
+        { id: "sleep-window", text: "Only getting into bed once sleepy at your personal sleep window" }
+      ];
+
+      const checklistContainer = document.getElementById("checklist-items");
+      const checklistBadge = document.getElementById("checklist-badge");
+      const checklistPercent = document.getElementById("checklist-percent");
+      const checklistFill = document.getElementById("checklist-fill");
+      const checklistSavedNote = document.getElementById("checklist-saved-note");
+      const resetChecklistBtn = document.getElementById("reset-checklist-btn");
+
+      let checklistState = {};
+
+      function loadChecklistState() {
+        try {
+          const raw = localStorage.getItem(CHECKLIST_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              checklistState = parsed;
+            }
+          }
+        } catch (err) {
+          checklistState = {};
+        }
+      }
+
+      function saveChecklistState() {
+        try {
+          localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(checklistState));
+          const now = new Date().toLocaleTimeString(undefined, {
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+          checklistSavedNote.textContent = "Saved in browser (" + now + ")";
+        } catch (err) {
+          checklistSavedNote.textContent = "Changes active (browser storage unavailable)";
+        }
+      }
+
+      function updateChecklistProgress() {
+        const total = WIND_DOWN_HABITS.length;
+        const done = WIND_DOWN_HABITS.filter((item) => Boolean(checklistState[item.id])).length;
+        const pct = Math.round((done / total) * 100);
+
+        checklistBadge.textContent = done + " / " + total;
+        checklistBadge.className = done === total ? "badge green" : "badge";
+        checklistPercent.textContent = pct + "%";
+        checklistFill.style.width = pct + "%";
+      }
+
+      function renderChecklist() {
+        checklistContainer.innerHTML = "";
+
+        WIND_DOWN_HABITS.forEach((habit) => {
+          const label = document.createElement("label");
+          label.className = "check-item";
+
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.checked = Boolean(checklistState[habit.id]);
+          checkbox.addEventListener("change", () => {
+            checklistState[habit.id] = checkbox.checked;
+            saveChecklistState();
+            updateChecklistProgress();
+          });
+
+          const span = document.createElement("span");
+          span.className = "check-text";
+          span.textContent = habit.text;
+
+          label.appendChild(checkbox);
+          label.appendChild(span);
+          checklistContainer.appendChild(label);
+        });
+
+        updateChecklistProgress();
+      }
+
+      resetChecklistBtn.addEventListener("click", () => {
+        checklistState = {};
+        saveChecklistState();
+        renderChecklist();
+        checklistSavedNote.textContent = "Checklist reset for tonight";
+      });
+
+      // Initialize dashboard
+      loadDiaryTrend();
+      loadChecklistState();
+      renderChecklist();
+    })();
+  </script>
+</body>
+</html>
