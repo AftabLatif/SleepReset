@@ -603,6 +603,12 @@
         align-items: center;
       }
     }
+
+    /* Mobile: hide the desktop header CTA — the .btn rule would otherwise
+       override the base .nav-cta hide on phones, pushing the mobile link off-screen. */
+    @media (max-width: 767px) {
+      .nav-cta { display: none !important; }
+    }
   </style>
 </head>
 <body>

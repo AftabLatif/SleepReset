@@ -157,6 +157,12 @@
       .assessment-grid { grid-template-columns: 1.15fr 0.85fr; gap: 2.25rem; }
       .footer-top { flex-direction: row; align-items: center; }
     }
+
+    /* Mobile: hide the desktop header CTA — the .btn rule would otherwise
+       override the base .nav-cta hide on phones, pushing the mobile link off-screen. */
+    @media (max-width: 767px) {
+      .nav-cta { display: none !important; }
+    }
   </style>
 </head>
 <body>
