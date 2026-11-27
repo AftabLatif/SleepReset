@@ -84,6 +84,8 @@
     .btn-secondary:hover { background: var(--lavender-glow); }
     .placeholder-label { display: block; margin-top: 0.55rem; font-size: 0.8rem; color: var(--lavender); text-align: center; }
     .site-footer { border-top: 1px solid var(--border-subtle); background: #060a14; padding: 2rem 0; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.85rem; }
+    .footer-links a:hover { color: var(--lavender); }
     .disclaimer-box { padding: 0.9rem 1.1rem; border-radius: var(--radius-sm); background: rgba(17, 25, 44, 0.75); border: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 0.86rem; margin-bottom: 0.85rem; }
     .copyright { font-size: 0.8rem; color: var(--text-muted); }
     @media (min-width: 768px) {
@@ -176,6 +178,11 @@
 
   <footer class="site-footer">
     <div class="container">
+      <nav class="footer-links" aria-label="Legal">
+        <a href="terms.html">Terms of Service</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="refunds.html">Refund Policy</a>
+      </nav>
       <div class="disclaimer-box" role="note">
         <strong>Notice:</strong> SleepReset provides behavioural sleep coaching, not medical advice. If you have a sleep disorder, consult a doctor.
       </div>
